@@ -1,25 +1,28 @@
 Bank API
 ========
 
-This project implements a simple REST API that serves Indian bank and branch data using a lightweight backend setup. The API allows consumers to fetch a list of banks, view branches for a specific bank, and retrieve detailed information for a single branch.
+This project implements a simple REST API that serves Indian bank and branch data through a simple and efficient REST API. The API allows consumers to fetch a list of banks, view branches for a specific bank, and retrieve detailed information for a single branch.
+
+---
+## Live URL
+
+Base URL:
+https://banks-rest-api.onrender.com/
+
+Accessing the base URL (`/`) returns the API status and a list of available endpoints.
+
+## Available Endpoints
+
+| Method | Endpoint | Description |
+|------|---------|-------------|
+| GET | `/` | API status and available endpoints |
+| GET | `/api/banks` | Retrieve list of all banks |
+| GET | `/api/branches?bank_id=<id>` | Retrieve branches for a specific bank |
+| GET | `/api/branch?ifsc=<ifsc>` | Retrieve branch details by IFSC code |
 
 ---
 
-Endpoints
----------
-
-- `GET /api/banks`  
-  Returns a list of all banks (bank id and name).
-
-- `GET /api/branches?bank_id=<id>`  
-  Returns all branches associated with a given bank ID.
-
-- `GET /api/branch?ifsc=<ifsc>`  
-  Returns detailed information for a single branch, including nested bank details.
-
----
-
-Methodology
+## Methodology
 -----------
 
 The application is built using Flask and SQLAlchemy. The dataset was provided in CSV format and is loaded into a SQLite database using a one-time data ingestion script. Database tables are created explicitly, and data loading is handled separately to keep schema initialization and data insertion clean and transparent.
@@ -28,7 +31,7 @@ The REST API layer queries the database efficiently, using eager loading where r
 
 ---
 
-Run Locally
+## Run Locally
 -----------
 
 1. Create a virtual environment and install dependencies:
@@ -64,7 +67,7 @@ pytest -q
 
 ## Time Taken
 
-Approximately **6–8 hours**, including project setup, data ingestion, API implementation, testing, and documentation.
+Approximately **6–8 hours**, including project setup, data ingestion, API implementation, testing, deployment and documentation.
 
 ---
 
