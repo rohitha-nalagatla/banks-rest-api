@@ -57,4 +57,13 @@ def get_branch():
         }
     })
     
-    
+@api.route("/", methods=["GET"])
+def index():
+    return {
+        "message": "Bank API is running",
+        "available_endpoints": [
+            "/api/banks",
+            "/api/branches?bank_id=<id>",
+            "/api/branch?ifsc=<ifsc>"
+        ]
+    }
