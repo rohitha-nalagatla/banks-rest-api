@@ -5,13 +5,13 @@ from sqlalchemy.orm import joinedload
 
 api = Blueprint('api', __name__)
 
-@api.route('/banks', methods=['GET'])
+@api.route('/api/banks', methods=['GET'])
 def get_banks():
     # Fetch all banks
     banks = Bank.query.all()
     return jsonify([{'id': b.id, 'name': b.name} for b in banks])
 
-@api.route('/branches', methods=['GET'])
+@api.route('/api/branches', methods=['GET'])
 def get_branches():
     # check for bank_id parameter
     bank_id = request.args.get('bank_id')
@@ -33,7 +33,7 @@ def get_branches():
     ])
 
 
-@api.route('/branch', methods=['GET'])
+@api.route('/api/branch', methods=['GET'])
 def get_branch():
     # fetch single branch by IFSC
     ifsc = request.args.get('ifsc')
